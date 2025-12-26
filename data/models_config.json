@@ -1,0 +1,50 @@
+{
+  "models": [
+    {
+      "model_id": "gpt-4",
+      "provider": "openai",
+      "capabilities": ["complex", "reasoning"]
+    },
+    {
+      "model_id": "gpt-3.5-turbo",
+      "provider": "openai",
+      "capabilities": ["fast", "chat"]
+    },
+    {
+      "model_id": "claude-3-opus",
+      "provider": "anthropic",
+      "capabilities": ["complex", "creative"]
+    },
+    {
+      "model_id": "claude-3-sonnet",
+      "provider": "anthropic",
+      "capabilities": ["balanced"]
+    },
+    {
+      "model_id": "haiku",
+      "provider": "anthropic",
+      "capabilities": ["fast", "cheap"]
+    }
+  ],
+  "clients": [
+    {
+      "client_id": "openai_client",
+      "api_key": "sk-mock-openai-key",
+      "endpoint": "https://api.openai.com/v1",
+      "supported_models": {
+        "gpt-4": 0.03,
+        "gpt-3.5-turbo": 0.002
+      }
+    },
+    {
+      "client_id": "anthropic_client",
+      "api_key": "sk-mock-anthropic-key",
+      "endpoint": "https://api.anthropic.com",
+      "supported_models": {
+        "claude-3-opus": 0.03,
+        "claude-3-sonnet": 0.003,
+        "haiku": 0.00025
+      }
+    }
+  ]
+}

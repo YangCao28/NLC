@@ -1,0 +1,38 @@
+{
+  "provider_templates": {
+    "openai": {
+      "url_suffix": "/chat/completions",
+      "headers": {
+        "Authorization": "Bearer {api_key}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "model": "{model_id}",
+        "messages": [{"role": "user", "content": "{query}"}],
+        "stream": "{stream}"
+      },
+      "response_path": ["choices", 0, "message", "content"],
+      "stream_prefix": "data: ",
+      "stream_path": ["choices", 0, "delta", "content"],
+      "stream_end": "[DONE]"
+    },
+    "anthropic": {
+      "url_suffix": "/v1/messages",
+      "headers": {
+        "x-api-key": "{api_key}",
+        "anthropic-version": "2023-06-01",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "model": "{model_id}",
+        "messages": [{"role": "user", "content": "{query}"}],
+        "max_tokens": 1024,
+        "stream": "{stream}"
+      },
+      "response_path": ["content", 0, "text"],
+      "stream_prefix": "data: ",
+      "stream_path": ["delta", "text"],
+      "stream_end": "event: message_stop"
+    }
+  }
+}

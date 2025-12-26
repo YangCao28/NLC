@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - nlc_network
+
+  main_service:
+    build: .
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - CLOUD_REDIS_URL=redis://redis:6379/0
+      - PYTHONUNBUFFERED=1
+      - MODELS_CONFIG_FILE=models_config_test.json
+      - MOCK_DB=False
+    depends_on:
+      - redis
+      - mock_provider
+    volumes:
+      - .:/app
+    networks:
+      - nlc_network
+
+  feedback_service:
+    build: .
+    command: python model_router/feedback_server.py
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+    networks:
+      - nlc_network
+
+  mock_provider:
+    build: .
+    command: python mock_provider.py
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+    networks:
+      - nlc_network
+
+networks:
+  nlc_network:
+    driver: bridge
+
+volumes:
+  redis_data:

@@ -1,0 +1,22 @@
+{
+  "tiers": [
+    {
+      "name": "Wealthy",
+      "min_percentage": 0.7,
+      "description": "Budget > 70%. Access to all premium models.",
+      "allowed_models": ["gpt-4", "claude-3-opus", "gpt-3.5-turbo", "claude-3-sonnet", "haiku"]
+    },
+    {
+      "name": "Economy",
+      "min_percentage": 0.3,
+      "description": "Budget 30%-70%. Balanced models.",
+      "allowed_models": ["gpt-3.5-turbo", "claude-3-sonnet", "haiku"]
+    },
+    {
+      "name": "Frugal",
+      "min_percentage": 0.0,
+      "description": "Budget < 30%. Cheap/Free models only.",
+      "allowed_models": ["gpt-3.5-turbo", "haiku"]
+    }
+  ]
+}
